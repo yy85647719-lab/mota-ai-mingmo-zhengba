@@ -1,0 +1,95 @@
+{
+  "name": "mota-ai-mingmo-zhengba",
+  "version": "0.1.0",
+  "private": true,
+  "description": "墨塔AI 明末争霸版 local-first desktop writing workbench.",
+  "type": "module",
+  "main": "out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "tsc --noEmit && electron-vite build",
+    "verify": "npm run typecheck && tsc --noEmit --noUnusedLocals --noUnusedParameters --pretty false && npm run test:model-client && npm run smoke:writer-intent && npm run smoke:state && npm run smoke:context && npm run smoke:workflow && npm run build && npm audit --omit=dev",
+    "pack": "npm run build && electron-builder --dir",
+    "dist": "npm run pack && powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package-windows-zip.ps1",
+    "import:manuscript": "tsx scripts/import-manuscript.ts",
+    "enhance:fact-cards": "tsx scripts/enhance-fact-cards.ts",
+    "test:model-client": "tsx scripts/test-model-client.ts",
+    "smoke:workflow": "tsx scripts/smoke-workflow.ts",
+    "smoke:context": "tsx scripts/smoke-context-pack.ts",
+    "smoke:writer-intent": "tsx scripts/smoke-writer-intent.ts",
+    "smoke:state": "tsx scripts/smoke-workspace-state.ts",
+    "preview": "electron-vite preview",
+    "typecheck": "tsc --noEmit",
+    "dist:portable": "npm run build && electron-builder --win portable --x64",
+    "dist:installer": "npm run build && electron-builder --win nsis --x64"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "undici": "^6.21.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^33.2.1",
+    "electron-builder": "^26.8.1",
+    "electron-vite": "^2.3.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vite": "^5.4.11"
+  },
+  "build": {
+    "appId": "cn.motaai.wending",
+    "productName": "墨塔AI 明末争霸版",
+    "artifactName": "MotaAI-Mingmo-Zhengba-Setup-${version}-${arch}.${ext}",
+    "directories": {
+      "output": "release"
+    },
+    "electronDist": "node_modules/electron/dist",
+    "electronVersion": "33.4.11",
+    "asar": true,
+    "files": [
+      "out/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "wending-common",
+        "to": "wending-common"
+      },
+      {
+        "from": "wending-zhuge-junshi",
+        "to": "wending-zhuge-junshi"
+      },
+      {
+        "from": "wending-jiang-zhangshi",
+        "to": "wending-jiang-zhangshi"
+      },
+      {
+        "from": "wending-guan-jiangjun",
+        "to": "wending-guan-jiangjun"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "墨塔AI"
+    }
+  }
+}
